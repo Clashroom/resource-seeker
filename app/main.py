@@ -7,7 +7,6 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-import markdown
 from fastapi import FastAPI, HTTPException, Query, UploadFile, File
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
@@ -42,7 +41,6 @@ from app.models import (
 )
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
-WIKI_DIR = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 
 
 @asynccontextmanager
@@ -53,9 +51,6 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="Resource Seeker", version="1.0.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-WIKI_IMAGES_DIR = WIKI_DIR / "images"
-WIKI_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
-app.mount("/wiki-images", StaticFiles(directory=WIKI_IMAGES_DIR), name="wiki-images")
 
 
 @app.get("/")
@@ -318,25 +313,3 @@ async def api_get_settings():
 @app.put("/api/settings")
 async def api_save_settings(settings: AppSettings):
     return save_settings(settings)
-
-
-# --- Built-in Wiki Viewer ---
-
-@app.get("/api/wiki")
-async def api_list_wiki():
-    if not WIKI_DIR.exists():
-        return {"pages": []}
-    pages = sorted(p.stem for p in WIKI_DIR.glob("*.md"))
-    return {"pages": pages}
-
-
-@app.get("/api/wiki/{page}")
-async def api_get_wiki_page(page: str):
-    safe_name = Path(page).name
-    target = WIKI_DIR / f"{safe_name}.md"
-    if not target.exists():
-        raise HTTPException(status_code=404, detail="Wiki page not found")
-    md_text = target.read_text(encoding="utf-8")
-    html = markdown.markdown(md_text, extensions=["tables", "fenced_code", "toc"])
-    html = html.replace('src="images/', 'src="/wiki-images/')
-    return {"page": safe_name, "markdown": md_text, "html": html}

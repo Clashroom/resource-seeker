@@ -4,8 +4,6 @@ const state = {
   llms: [],
   jobs: [],
   settings: null,
-  wikiPages: [],
-  currentWiki: "Home",
 };
 
 const VIEW_META = {
@@ -14,7 +12,6 @@ const VIEW_META = {
   resources: ["Resources Explorer", "Inspect concept coverage, eligibility gates, and approve K2 resources"],
   llms: ["LLM Providers", "Connect cloud APIs (OpenAI, Gemini, Claude) or local models (Ollama, LM Studio)"],
   settings: ["Settings & Platforms", "Tune concept-coverage thresholds, ranking weights, and platform adapters"],
-  wiki: ["Documentation Wiki", "Technical reference and operations manual"],
 };
 
 async function api(path, options = {}) {
@@ -52,7 +49,6 @@ function switchView(view) {
   const [title, sub] = VIEW_META[view] || ["Resource Seeker", ""];
   document.getElementById("view-title").textContent = title;
   document.getElementById("view-subtitle").textContent = sub;
-  if (view === "wiki" && state.wikiPages.length === 0) loadWikiList();
 }
 
 // Theme
@@ -513,25 +509,6 @@ document.getElementById("crawl-pending-btn").addEventListener("click", async () 
     toast(err.message);
   }
 });
-
-// Wiki
-async function loadWikiList() {
-  const res = await api("/api/wiki");
-  state.wikiPages = res.pages || [];
-  const nav = document.getElementById("wiki-nav");
-  nav.innerHTML = state.wikiPages
-    .map((p) => `<button class="wiki-link ${p === state.currentWiki ? "active" : ""}" onclick="loadWikiPage('${esc(p)}')">${esc(p.replace(/_/g, " "))}</button>`)
-    .join("");
-  if (state.wikiPages.includes("Home")) await loadWikiPage("Home");
-  else if (state.wikiPages.length) await loadWikiPage(state.wikiPages[0]);
-}
-
-window.loadWikiPage = async (page) => {
-  state.currentWiki = page;
-  document.querySelectorAll(".wiki-link").forEach((b) => b.classList.toggle("active", b.textContent.replace(/ /g, "_") === page));
-  const data = await api(`/api/wiki/${encodeURIComponent(page)}`);
-  document.getElementById("wiki-content").innerHTML = data.html;
-};
 
 document.getElementById("refresh-btn").addEventListener("click", refreshAll);
 

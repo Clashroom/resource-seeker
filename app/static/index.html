@@ -49,10 +49,6 @@
           <span class="rail-pill"><span class="material-symbols-rounded">tune</span></span>
           <span class="rail-label">Settings</span>
         </button>
-        <button class="rail-btn" data-view="wiki">
-          <span class="rail-pill"><span class="material-symbols-rounded">menu_book</span></span>
-          <span class="rail-label">Wiki</span>
-        </button>
       </nav>
 
       <div class="rail-footer">
@@ -74,6 +70,10 @@
             <span class="material-symbols-rounded">smart_toy</span>
             <span id="active-llm-label">No LLM Connected</span>
           </div>
+          <a class="m3-btn outlined" href="https://github.com/Clashroom/resource-seeker/wiki" target="_blank" rel="noopener">
+            <span class="material-symbols-rounded">menu_book</span>
+            Wiki
+          </a>
           <button class="m3-btn tonal" id="refresh-btn">
             <span class="material-symbols-rounded">refresh</span>
             Refresh
@@ -403,17 +403,6 @@
               </div>
             </div>
           </form>
-        </section>
-
-        <!-- WIKI VIEW -->
-        <section class="view" id="view-wiki">
-          <div class="wiki-layout">
-            <aside class="m3-card wiki-sidebar">
-              <div class="card-header"><h3>Wiki Pages</h3></div>
-              <div id="wiki-nav" class="wiki-nav"></div>
-            </aside>
-            <article class="m3-card wiki-article" id="wiki-content"></article>
-          </div>
         </section>
       </main>
     </div>

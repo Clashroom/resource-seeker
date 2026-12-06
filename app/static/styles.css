@@ -150,7 +150,7 @@ body {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: none; cursor: pointer; font-family: inherit; font-weight: 500;
   font-size: 13px; border-radius: var(--radius-pill); padding: 9px 18px;
-  text-decoration: none; transition: filter 0.15s, background 0.15s;
+  text-decoration: none; transition: filter 0.15s, background 0.15s, transform 0.08s;
 }
 .m3-btn.filled { background: var(--md-primary); color: var(--md-on-primary); }
 .m3-btn.tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
@@ -158,6 +158,9 @@ body {
 .m3-btn.text { background: transparent; color: var(--md-primary); padding: 6px 12px; }
 .m3-btn.danger { background: var(--md-error-container); color: var(--md-on-error-container); }
 .m3-btn:hover { filter: brightness(0.95); }
+.m3-btn.outlined:hover, .m3-btn.text:hover { background: var(--md-surface-container-high); filter: none; }
+.m3-btn:active, .icon-btn:active { transform: scale(0.97); filter: brightness(0.9); }
+.m3-btn.outlined:active, .m3-btn.text:active { background: var(--md-secondary-container); filter: none; }
 .icon-btn { width: 40px; height: 40px; padding: 0; background: transparent; color: var(--md-on-surface-variant); }
 .icon-btn:hover { background: var(--md-surface-container-high); }
 

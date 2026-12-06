@@ -2,7 +2,7 @@
 
 An autonomous multi-platform learning-resource discovery agent with a **Material 3 Web UI**, **strict Concept Coverage eligibility gates**, **multi-provider LLM support** (cloud APIs & local models), and **ResumeRx K1/K2** integration.
 
-![Resource Seeker Dashboard](docs/wiki/images/dashboard.png)
+![Resource Seeker Dashboard](https://raw.githubusercontent.com/wiki/Clashroom/resource-seeker/images/dashboard.png)
 
 ## Why Resource Seeker?
 
@@ -11,7 +11,7 @@ An autonomous multi-platform learning-resource discovery agent with a **Material
 * **Multi-Platform Native Adapters + HTTPS Fallback:** Searches **YouTube**, **GitHub**, **Dev.to**, **Hacker News**, **Reddit**, **Official Docs**, **freeCodeCamp / MOOCs**, and general web search (`DuckDuckGo` zero-key default, plus optional `Tavily`, `Serper`, `Brave`).
 * **Top 2–4 Diversity Selection:** Ranks surviving resources across Authority, Concept Depth, Pedagogy, Engagement, and Freshness, selecting 2–4 diverse formats and crowning the `#1 Top Pick`.
 * **Flexible LLM Connections:** Connect **OpenAI**, **Google Gemini**, **Anthropic Claude**, **Ollama (local)** with auto-discovery, or any **OpenAI-compatible** endpoint (OpenRouter, Groq, LM Studio, vLLM) directly from the UI.
-* **Built-in Wiki:** Full technical documentation is maintained in [`docs/wiki/`](docs/wiki/Home.md) and rendered live inside the Web UI.
+* **GitHub Wiki Documentation:** Full technical documentation is hosted on the [Resource Seeker Wiki](https://github.com/Clashroom/resource-seeker/wiki), with a direct **Wiki** button in the Web UI top bar.
 
 ---
 
@@ -19,17 +19,17 @@ An autonomous multi-platform learning-resource discovery agent with a **Material
 
 | Skills & K1 Taxonomy | LLM Providers (Cloud & Local) |
 | :---: | :---: |
-| ![Skills & Feed](docs/wiki/images/skills.png) | ![LLM Providers](docs/wiki/images/llms.png) |
+| ![Skills & Feed](https://raw.githubusercontent.com/wiki/Clashroom/resource-seeker/images/skills.png) | ![LLM Providers](https://raw.githubusercontent.com/wiki/Clashroom/resource-seeker/images/llms.png) |
 
-| Eligibility & Platform Settings | Built-in Wiki |
+| Eligibility & Platform Settings | Resources Explorer |
 | :---: | :---: |
-| ![Settings](docs/wiki/images/settings.png) | ![Wiki Viewer](docs/wiki/images/wiki.png) |
+| ![Settings](https://raw.githubusercontent.com/wiki/Clashroom/resource-seeker/images/settings.png) | ![Resources Explorer](https://raw.githubusercontent.com/wiki/Clashroom/resource-seeker/images/resources.png) |
 
 ---
 
 ## Quick Start
 
-For full setup instructions, configuration options, and troubleshooting, see the **[Wiki: Installation and Configuration](docs/wiki/Installation_and_Configuration.md)**.
+For full setup instructions, configuration options, and troubleshooting, see the **[Wiki: Installation and Configuration](https://github.com/Clashroom/resource-seeker/wiki/Installation-and-Configuration)**.
 
 ```powershell
 python -m venv .venv
@@ -43,12 +43,12 @@ Open `http://127.0.0.1:8000`, connect an LLM in the **LLMs** tab, and start seek
 
 ## Documentation Wiki
 
-* [Wiki Home](docs/wiki/Home.md)
-* [Architecture](docs/wiki/Architecture.md)
-* [Installation and Configuration](docs/wiki/Installation_and_Configuration.md)
-* [LLM Providers](docs/wiki/LLM_Providers.md)
-* [Platform Adapters](docs/wiki/Platform_Adapters.md)
-* [Eligibility and Concept Coverage](docs/wiki/Eligibility_and_Concept_Coverage.md)
-* [Ranking Metrics](docs/wiki/Ranking_Metrics.md)
-* [ResumeRx K1/K2 Integration](docs/wiki/ResumeRx_K1_K2_Integration.md)
-* [Troubleshooting](docs/wiki/Troubleshooting.md)
+* [Wiki Home](https://github.com/Clashroom/resource-seeker/wiki)
+* [Architecture](https://github.com/Clashroom/resource-seeker/wiki/Architecture)
+* [Installation and Configuration](https://github.com/Clashroom/resource-seeker/wiki/Installation-and-Configuration)
+* [LLM Providers](https://github.com/Clashroom/resource-seeker/wiki/LLM-Providers)
+* [Platform Adapters](https://github.com/Clashroom/resource-seeker/wiki/Platform-Adapters)
+* [Eligibility and Concept Coverage](https://github.com/Clashroom/resource-seeker/wiki/Eligibility-and-Concept-Coverage)
+* [Ranking Metrics](https://github.com/Clashroom/resource-seeker/wiki/Ranking-Metrics)
+* [ResumeRx K1/K2 Integration](https://github.com/Clashroom/resource-seeker/wiki/ResumeRx-K1-K2-Integration)
+* [Troubleshooting](https://github.com/Clashroom/resource-seeker/wiki/Troubleshooting)
