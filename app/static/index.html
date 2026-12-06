@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resource Seeker · Material 3 Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("resource_seeker_theme");
+      const theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Navigation Rail -->
+    <aside class="nav-rail">
+      <div class="rail-brand" title="Resource Seeker">
+        <div class="brand-fab">
+          <span class="material-symbols-rounded">travel_explore</span>
+        </div>
+        <span class="brand-text">Seeker</span>
+      </div>
+
+      <nav class="rail-items" id="nav-items">
+        <button class="rail-btn active" data-view="dashboard">
+          <span class="rail-pill"><span class="material-symbols-rounded">dashboard</span></span>
+          <span class="rail-label">Dashboard</span>
+        </button>
+        <button class="rail-btn" data-view="skills">
+          <span class="rail-pill"><span class="material-symbols-rounded">psychology</span></span>
+          <span class="rail-label">Skills</span>
+        </button>
+        <button class="rail-btn" data-view="resources">
+          <span class="rail-pill"><span class="material-symbols-rounded">library_books</span></span>
+          <span class="rail-label">Resources</span>
+        </button>
+        <button class="rail-btn" data-view="llms">
+          <span class="rail-pill"><span class="material-symbols-rounded">neurology</span></span>
+          <span class="rail-label">LLMs</span>
+        </button>
+        <button class="rail-btn" data-view="settings">
+          <span class="rail-pill"><span class="material-symbols-rounded">tune</span></span>
+          <span class="rail-label">Settings</span>
+        </button>
+        <button class="rail-btn" data-view="wiki">
+          <span class="rail-pill"><span class="material-symbols-rounded">menu_book</span></span>
+          <span class="rail-label">Wiki</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <button class="icon-btn" id="theme-toggle" title="Toggle Dark/Light Theme">
+          <span class="material-symbols-rounded" id="theme-icon">dark_mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="top-app-bar">
+        <div class="app-bar-title">
+          <h1 id="view-title">Dashboard</h1>
+          <span class="subtitle" id="view-subtitle">ResumeRx K2 Resource Discovery &amp; Strict Eligibility Engine</span>
+        </div>
+        <div class="app-bar-actions">
+          <div class="status-chip" id="active-llm-chip">
+            <span class="material-symbols-rounded">smart_toy</span>
+            <span id="active-llm-label">No LLM Connected</span>
+          </div>
+          <button class="m3-btn tonal" id="refresh-btn">
+            <span class="material-symbols-rounded">refresh</span>
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <main class="content-scroll">
+        <!-- DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="two-col-grid">
+            <div class="m3-card">
+              <div class="card-header">
+                <h3>Quick Feed &amp; Crawl</h3>
+                <button class="m3-btn text" id="seed-sample-btn">Load Sample K1 Skills</button>
+              </div>
+              <p class="muted">Enter a skill name to add it to your taxonomy and immediately launch the multi-platform Resource Seeker agent.</p>
+              <div class="inline-form">
+                <div class="m3-field grow">
+                  <label>Skill Name</label>
+                  <input type="text" id="quick-skill-input" placeholder="e.g., Docker, PostgreSQL, Kubernetes" />
+                </div>
+                <button class="m3-btn filled" id="quick-crawl-btn">
+                  <span class="material-symbols-rounded">rocket_launch</span>
+                  Add &amp; Seek
+                </button>
+              </div>
+              <div id="platform-breakdown" class="platform-bars"></div>
+            </div>
+
+            <div class="m3-card">
+              <div class="card-header">
+                <h3>Live Agent Jobs</h3>
+                <span class="badge neutral" id="jobs-count-badge">0 jobs</span>
+              </div>
+              <div id="jobs-list" class="jobs-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS VIEW -->
+        <section class="view" id="view-skills">
+          <div class="two-col-grid">
+            <div class="m3-card">
+              <div class="card-header">
+                <h3>Add Single Skill (K1)</h3>
+              </div>
+              <form id="single-skill-form" class="form-stack">
+                <div class="form-row">
+                  <div class="m3-field">
+                    <label>Canonical Name *</label>
+                    <input type="text" id="sk-name" required placeholder="React" />
+                  </div>
+                  <div class="m3-field">
+                    <label>Category</label>
+                    <input type="text" id="sk-category" placeholder="frontend framework" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="m3-field">
+                    <label>Aliases (comma separated)</label>
+                    <input type="text" id="sk-aliases" placeholder="ReactJS, React.js" />
+                  </div>
+                  <div class="m3-field">
+                    <label>Type</label>
+                    <select id="sk-type">
+                      <option value="technical">Technical</option>
+                      <option value="soft">Soft Skill</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="m3-field">
+                  <label>Description</label>
+                  <input type="text" id="sk-desc" placeholder="JavaScript library for building user interfaces" />
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="m3-btn filled">
+                    <span class="material-symbols-rounded">add</span>
+                    Save Skill
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="m3-card">
+              <div class="card-header">
+                <h3>Bulk Feed or Import K1 File</h3>
+              </div>
+              <div class="form-stack">
+                <div class="m3-field">
+                  <label>Paste Skill Names (comma or newline separated)</label>
+                  <textarea id="bulk-skills-text" rows="3" placeholder="Docker, SQL, FastAPI, Git"></textarea>
+                </div>
+                <div class="form-actions between">
+                  <button class="m3-btn tonal" id="bulk-add-btn">
+                    <span class="material-symbols-rounded">playlist_add</span>
+                    Add Bulk Skills
+                  </button>
+                  <label class="m3-btn outlined file-btn">
+                    <span class="material-symbols-rounded">upload_file</span>
+                    Import K1 CSV/JSON
+                    <input type="file" id="k1-file-input" accept=".csv,.json" hidden />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m3-card mt-16">
+            <div class="card-header">
+              <h3>Skills Taxonomy &amp; Resource Coverage</h3>
+              <button class="m3-btn filled" id="crawl-pending-btn">
+                <span class="material-symbols-rounded">play_arrow</span>
+                Crawl All Pending
+              </button>
+            </div>
+            <div id="skills-table-wrap" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- RESOURCES VIEW -->
+        <section class="view" id="view-resources">
+          <div class="m3-card toolbar-card">
+            <div class="toolbar-row">
+              <div class="m3-field">
+                <label>Filter by Skill</label>
+                <select id="res-skill-filter">
+                  <option value="">All Skills</option>
+                </select>
+              </div>
+              <div class="m3-field">
+                <label>Status</label>
+                <select id="res-status-filter">
+                  <option value="">All</option>
+                  <option value="candidate">Pending Review</option>
+                  <option value="approved">Approved (K2)</option>
+                  <option value="rejected">Rejected / Ineligible</option>
+                </select>
+              </div>
+              <label class="m3-switch-row">
+                <input type="checkbox" id="res-eligible-only" checked />
+                <span>Eligible Only</span>
+              </label>
+              <div class="toolbar-spacer"></div>
+              <a class="m3-btn tonal" href="/api/export/k2?format=json" target="_blank">
+                <span class="material-symbols-rounded">download</span>
+                Export K2 JSON
+              </a>
+              <a class="m3-btn outlined" href="/api/export/k2?format=csv" target="_blank">
+                <span class="material-symbols-rounded">table_view</span>
+                Export K2 CSV
+              </a>
+            </div>
+          </div>
+
+          <div id="resources-list" class="resources-grid mt-16"></div>
+        </section>
+
+        <!-- LLM PROVIDERS VIEW -->
+        <section class="view" id="view-llms">
+          <div class="two-col-grid">
+            <div class="m3-card">
+              <div class="card-header">
+                <h3>Connect LLM Provider</h3>
+                <button class="m3-btn text" id="ollama-discover-btn">
+                  <span class="material-symbols-rounded">search</span>
+                  Discover Ollama Models
+                </button>
+              </div>
+              <form id="llm-form" class="form-stack">
+                <div class="form-row">
+                  <div class="m3-field">
+                    <label>Display Name *</label>
+                    <input type="text" id="llm-name" required placeholder="My Gemini / Local Llama" />
+                  </div>
+                  <div class="m3-field">
+                    <label>Provider Type *</label>
+                    <select id="llm-type">
+                      <option value="openai">OpenAI (Official)</option>
+                      <option value="gemini">Google Gemini</option>
+                      <option value="anthropic">Anthropic Claude</option>
+                      <option value="ollama">Ollama (Local)</option>
+                      <option value="openai_compatible">OpenAI-Compatible (OpenRouter / Groq / LM Studio / vLLM)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="m3-field">
+                    <label>Model ID *</label>
+                    <input type="text" id="llm-model" required placeholder="gpt-4o-mini / gemini-2.5-flash / llama3.1" />
+                  </div>
+                  <div class="m3-field">
+                    <label>Base URL (optional for official APIs)</label>
+                    <input type="text" id="llm-baseurl" placeholder="http://localhost:11434 or https://openrouter.ai/api/v1" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="m3-field">
+                    <label>API Key (leave blank for Ollama/local)</label>
+                    <input type="password" id="llm-apikey" placeholder="sk-... / AIza..." />
+                  </div>
+                  <div class="m3-field">
+                    <label>Temperature</label>
+                    <input type="number" id="llm-temp" step="0.1" min="0" max="1.5" value="0.2" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label class="m3-switch-row">
+                    <input type="checkbox" id="llm-default" checked />
+                    <span>Set as Default Active Provider</span>
+                  </label>
+                </div>
+                <div id="ollama-models-box" class="chips-wrap"></div>
+                <div class="form-actions">
+                  <button type="submit" class="m3-btn filled">
+                    <span class="material-symbols-rounded">save</span>
+                    Save Provider
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="m3-card">
+              <div class="card-header">
+                <h3>Configured Providers</h3>
+              </div>
+              <div id="llm-list" class="form-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="view" id="view-settings">
+          <form id="settings-form" class="two-col-grid">
+            <div class="m3-card">
+              <div class="card-header">
+                <h3>Strict Eligibility Thresholds</h3>
+              </div>
+              <div class="form-stack">
+                <div class="m3-field">
+                  <label>Minimum Concept Coverage (0.0 – 1.0)</label>
+                  <input type="number" id="set-min-cov" step="0.05" min="0.1" max="1.0" />
+                </div>
+                <div class="form-row">
+                  <div class="m3-field">
+                    <label>Min Article/Docs Words</label>
+                    <input type="number" id="set-min-words" min="50" />
+                  </div>
+                  <div class="m3-field">
+                    <label>Min Video Duration (min)</label>
+                    <input type="number" id="set-min-video" min="1" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="m3-field">
+                    <label>Max Age (Years)</label>
+                    <input type="number" id="set-max-age" min="1" max="20" />
+                  </div>
+                  <div class="m3-field">
+                    <label>Target Language</label>
+                    <input type="text" id="set-lang" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="m3-field">
+                    <label>Min Resources / Skill</label>
+                    <input type="number" id="set-min-res" min="1" max="4" />
+                  </div>
+                  <div class="m3-field">
+                    <label>Max Resources / Skill</label>
+                    <input type="number" id="set-max-res" min="2" max="6" />
+                  </div>
+                </div>
+                <label class="m3-switch-row">
+                  <input type="checkbox" id="set-allow-login" />
+                  <span>Allow Free Resources Requiring Free Account Login</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="m3-card">
+              <div class="card-header">
+                <h3>Ranking Weights &amp; Platforms</h3>
+              </div>
+              <div class="form-stack">
+                <div class="form-row">
+                  <div class="m3-field"><label>Concept Depth Weight</label><input type="number" id="w-concept" step="0.05" /></div>
+                  <div class="m3-field"><label>Authority Weight</label><input type="number" id="w-auth" step="0.05" /></div>
+                </div>
+                <div class="form-row">
+                  <div class="m3-field"><label>Pedagogy Weight</label><input type="number" id="w-ped" step="0.05" /></div>
+                  <div class="m3-field"><label>Engagement Weight</label><input type="number" id="w-eng" step="0.05" /></div>
+                  <div class="m3-field"><label>Freshness Weight</label><input type="number" id="w-fresh" step="0.05" /></div>
+                </div>
+
+                <h4 class="section-sub">Enabled Platforms</h4>
+                <div class="toggles-grid">
+                  <label class="m3-switch-row"><input type="checkbox" id="plat-youtube" /><span>YouTube</span></label>
+                  <label class="m3-switch-row"><input type="checkbox" id="plat-github" /><span>GitHub</span></label>
+                  <label class="m3-switch-row"><input type="checkbox" id="plat-devto" /><span>Dev.to</span></label>
+                  <label class="m3-switch-row"><input type="checkbox" id="plat-hn" /><span>Hacker News</span></label>
+                  <label class="m3-switch-row"><input type="checkbox" id="plat-reddit" /><span>Reddit</span></label>
+                  <label class="m3-switch-row"><input type="checkbox" id="plat-docs" /><span>Official Docs</span></label>
+                  <label class="m3-switch-row"><input type="checkbox" id="plat-mooc" /><span>freeCodeCamp / MOOCs</span></label>
+                  <label class="m3-switch-row"><input type="checkbox" id="plat-web" /><span>HTTPS Web Fallback</span></label>
+                </div>
+
+                <h4 class="section-sub">Optional Platform &amp; Search API Keys</h4>
+                <div class="form-row">
+                  <div class="m3-field"><label>YouTube Data API v3 Key</label><input type="password" id="key-yt" placeholder="Optional (DDG+Transcript fallback built-in)" /></div>
+                  <div class="m3-field"><label>GitHub Token</label><input type="password" id="key-gh" placeholder="Optional (higher rate limits)" /></div>
+                </div>
+                <div class="form-row">
+                  <div class="m3-field"><label>Tavily API Key</label><input type="password" id="key-tavily" placeholder="Optional" /></div>
+                  <div class="m3-field"><label>Serper API Key</label><input type="password" id="key-serper" placeholder="Optional" /></div>
+                  <div class="m3-field"><label>Brave Search API Key</label><input type="password" id="key-brave" placeholder="Optional" /></div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="m3-btn filled">
+                    <span class="material-symbols-rounded">save</span>
+                    Save Configuration
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- WIKI VIEW -->
+        <section class="view" id="view-wiki">
+          <div class="wiki-layout">
+            <aside class="m3-card wiki-sidebar">
+              <div class="card-header"><h3>Wiki Pages</h3></div>
+              <div id="wiki-nav" class="wiki-nav"></div>
+            </aside>
+            <article class="m3-card wiki-article" id="wiki-content"></article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="snackbar" class="snackbar"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
